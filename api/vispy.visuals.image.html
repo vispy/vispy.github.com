@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=ad013f2e"></script>
+    <script src="../_static/documentation_options.js?v=3e81315d"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -880,13 +880,13 @@
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl>
 <dt><strong>data</strong><span class="classifier">ndarray</span></dt><dd><p>ImageVisual data. Can be shape (M, N), (M, N, 3), or (M, N, 4).
-If floating point data is provided and contains NaNs, they will
-be made transparent (discarded) for the single band data case when
-scaling is done on the GPU (see <code class="docutils literal notranslate"><span class="pre">texture_format</span></code>). On the CPU,
-single band NaNs are mapped to 0 as they are sent to the GPU which
-result in them using the lowest <code class="docutils literal notranslate"><span class="pre">clim</span></code> value in the GPU.
+For single band data, NaNs render with the colormap’s <code class="docutils literal notranslate"><span class="pre">bad_color</span></code>
+(transparent by default) with both CPU and GPU scaling (see
+<code class="docutils literal notranslate"><span class="pre">texture_format</span></code>).
 For RGB data, NaNs will be mapped to the lowest <code class="docutils literal notranslate"><span class="pre">clim</span></code> value.
 If the Alpha band is NaN it will be mapped to 0 (transparent).
+In all cases, interpolation other than <code class="docutils literal notranslate"><span class="pre">'nearest'</span></code> can change
+the pixels next to a NaN.
 Note that NaN handling is not required by some OpenGL implementations
 and NaNs may be treated differently on some systems (ex. as 0s).</p>
 </dd>
