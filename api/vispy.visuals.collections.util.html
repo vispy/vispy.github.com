@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=9af9b544"></script>
+    <script src="../_static/documentation_options.js?v=72e31686"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -903,15 +903,24 @@
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="simple">
-<dt><strong>uniforms</strong><span class="classifier">sampler2D</span></dt><dd><p>Texture to fetch uniforms from</p>
+<dt><strong>utype</strong><span class="classifier">dtype</span></dt><dd><p>Structured dtype whose fields are the per-item uniforms. One
+<code class="docutils literal notranslate"><span class="pre">varying</span></code> is generated per field name.</p>
 </dd>
-<dt><strong>uniforms_shape: vec3</strong></dt><dd><p>Size of texture (width,height,count) where count is the number of float
-to be fetched.</p>
-</dd>
-<dt><strong>collection_index: float</strong></dt><dd><p>Attribute giving the index of the uniforms to be fetched. This index
-relates to the index in the uniform array from python side.</p>
+<dt><strong>prefix</strong><span class="classifier">str, optional</span></dt><dd><p>String prepended to each generated <code class="docutils literal notranslate"><span class="pre">varying</span></code> name.</p>
 </dd>
 </dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>The generated code declares the following GLSL symbols:</p>
+<dl class="simple">
+<dt>uniforms<span class="classifier">sampler2D</span></dt><dd><p>Texture to fetch uniforms from</p>
+</dd>
+<dt>uniforms_shape: vec3</dt><dd><p>Size of texture (width,height,count) where count is the number of float
+to be fetched.</p>
+</dd>
+<dt>collection_index: float</dt><dd><p>Attribute giving the index of the uniforms to be fetched. This index
+relates to the index in the uniform array from python side.</p>
 </dd>
 </dl>
 </dd></dl>
