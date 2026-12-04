@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=00514fe2"></script>
+    <script src="../_static/documentation_options.js?v=0b7812d8"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -725,6 +725,7 @@
 <li class="toctree-l4"><a class="reference internal" href="vispy.visuals.tests.test_colorbar.html">vispy.visuals.tests.test_colorbar module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="vispy.visuals.tests.test_colormap.html">vispy.visuals.tests.test_colormap module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="vispy.visuals.tests.test_ellipse.html">vispy.visuals.tests.test_ellipse module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="vispy.visuals.tests.test_gaussian_splat.html">vispy.visuals.tests.test_gaussian_splat module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="vispy.visuals.tests.test_gridlines.html">vispy.visuals.tests.test_gridlines module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="vispy.visuals.tests.test_gridmesh.html">vispy.visuals.tests.test_gridmesh module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="vispy.visuals.tests.test_histogram.html">vispy.visuals.tests.test_histogram module</a></li>
@@ -770,6 +771,7 @@
 <li class="toctree-l3"><a class="reference internal" href="vispy.visuals.conftest.html">vispy.visuals.conftest module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="vispy.visuals.cube.html">vispy.visuals.cube module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="vispy.visuals.ellipse.html">vispy.visuals.ellipse module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vispy.visuals.gaussian_splat.html">vispy.visuals.gaussian_splat module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="vispy.visuals.gridlines.html">vispy.visuals.gridlines module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="vispy.visuals.gridmesh.html">vispy.visuals.gridmesh module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="vispy.visuals.histogram.html">vispy.visuals.histogram module</a></li>
@@ -1284,6 +1286,67 @@ Defaults to 100</p>
 </dl>
 </dd>
 </dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="vispy.scene.visuals.GaussianSplat">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">vispy.scene.visuals.</span></span><span class="sig-name descname"><span class="pre">GaussianSplat</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#vispy.scene.visuals.GaussianSplat" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#vispy.scene.visuals.VisualNode" title="vispy.scene.visuals.VisualNode"><code class="xref py py-class docutils literal notranslate"><span class="pre">VisualNode</span></code></a>, <a class="reference internal" href="vispy.visuals.gaussian_splat.html#vispy.visuals.gaussian_splat.GaussianSplatVisual" title="vispy.visuals.gaussian_splat.GaussianSplatVisual"><code class="xref py py-class docutils literal notranslate"><span class="pre">GaussianSplatVisual</span></code></a></p>
+<p>Renderer for a 3D Gaussian Splatting scene.</p>
+<p>NOTE: This class inherits from visuals.GaussianSplatVisual and scene.Node, allowing the visual to be placed inside a scenegraph.</p>
+<p>Each Gaussian (“splat”) is defined by a center, a 3x3 covariance matrix,
+and an RGBA color. Each is drawn as an instanced screen-aligned
+(billboarded) quad - similar to the instanced Markers visual.</p>
+<p>The 3D covariance is projected to a 2D screen-space covariance in the
+vertex shader using a finite-difference Jacobian of the visual-&gt;framebuffer
+projection (the vispy equivalent of the model-view-projection). Finite
+differences are used because that projection is nonlinear under a
+perspective camera. The fragment shader evaluates the resulting 2D
+Gaussian. Splats are sorted and rendered back-to-front and blended (no
+depth testing).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>positions</strong><span class="classifier">(N, 3) array</span></dt><dd><p>Gaussian centers, in visual coordinates.</p>
+</dd>
+<dt><strong>covariances</strong><span class="classifier">(N, 3, 3) array</span></dt><dd><p>Symmetric positive-definite 3D covariance matrix for each Gaussian.</p>
+</dd>
+<dt><strong>colors</strong><span class="classifier">array or Color</span></dt><dd><p>One of:</p>
+<ul class="simple">
+<li><p>a single color for every splat – anything <code class="docutils literal notranslate"><span class="pre">Color</span></code> accepts, such
+as <code class="docutils literal notranslate"><span class="pre">'white'</span></code>, <code class="docutils literal notranslate"><span class="pre">'#ff000080'</span></code> or <code class="docutils literal notranslate"><span class="pre">(1,</span> <span class="pre">0,</span> <span class="pre">0)</span></code>;</p></li>
+<li><p>a per-splat color, as (N, 3) RGB or (N, 4) RGBA in [0, 1].</p></li>
+</ul>
+</dd>
+<dt><strong>opacities</strong><span class="classifier">(N,) array or float, optional</span></dt><dd><p>Per-Gaussian peak opacity in [0, 1]. Required unless <code class="docutils literal notranslate"><span class="pre">colors</span></code> is
+given as (N, 4) RGBA, which supplies it as the alpha channel. A single
+color also carries an alpha (opaque unless the color says otherwise),
+which <code class="docutils literal notranslate"><span class="pre">opacities</span></code> overrides. Named in the plural because the scene
+graph’s <code class="docutils literal notranslate"><span class="pre">Node.opacity</span></code> is a separate, whole-visual alpha.</p>
+</dd>
+<dt><strong>antialias</strong><span class="classifier">bool</span></dt><dd><p>Compensate opacity for the screen-space low-pass dilation, as expected
+by scenes trained with anti-aliasing (e.g. Mip-Splatting or gsplat’s
+<code class="docutils literal notranslate"><span class="pre">&quot;antialiased&quot;</span></code> mode). Leave off (the default) for scenes trained
+like the original 3DGS, which would otherwise render too faint. See
+the <code class="docutils literal notranslate"><span class="pre">antialias</span></code> property.</p>
+</dd>
+<dt><strong>parent</strong><span class="classifier">Node</span></dt><dd><p>The parent node to assign to this node (optional).</p>
+</dd>
+<dt><strong>name</strong><span class="classifier">string</span></dt><dd><p>A name for this node, used primarily for debugging
+(optional).</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Per-splat records are stored once in a data texture and fetched in the
+vertex shader by texture slot. The splats are depth-sorted on the CPU, but
+only the (N, 2) draw order is re-uploaded, and only when the view
+<em>direction</em> rotates (pan, zoom and static redraws reuse the existing
+order) – so the heavy per-splat data never moves after upload, which
+keeps interaction smooth for up to a few million splats.</p>
+<p>Color is a fixed per-Gaussian RGBA value; view-dependent color is often
+included in splat data, but yet not supported here.</p>
 </dd></dl>
 
 <dl class="py class">
@@ -2706,6 +2769,7 @@ x=red, y=green, z=blue.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#vispy.scene.visuals.Compound"><code class="docutils literal notranslate"><span class="pre">Compound</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#vispy.scene.visuals.Cube"><code class="docutils literal notranslate"><span class="pre">Cube</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#vispy.scene.visuals.Ellipse"><code class="docutils literal notranslate"><span class="pre">Ellipse</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#vispy.scene.visuals.GaussianSplat"><code class="docutils literal notranslate"><span class="pre">GaussianSplat</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#vispy.scene.visuals.Graph"><code class="docutils literal notranslate"><span class="pre">Graph</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#vispy.scene.visuals.GridLines"><code class="docutils literal notranslate"><span class="pre">GridLines</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#vispy.scene.visuals.GridMesh"><code class="docutils literal notranslate"><span class="pre">GridMesh</span></code></a></li>

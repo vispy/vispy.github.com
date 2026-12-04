@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>3D Gaussian Splatting &#8212; VisPy</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/style.css?v=6d5ed99a" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../_static/documentation_options.js?v=0b7812d8"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'gallery/scene/gaussian_splatting';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Visualize NetworkX Graph" href="graph.html" />
+    <link rel="prev" title="Aspect Ratios" href="flipped_axis.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.17" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/vispy-teaser-short.png" class="logo__image only-light" alt="VisPy - Home"/>
+    <img src="../../_static/vispy-teaser-short.png" class="logo__image only-dark pst-js-only" alt="VisPy - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../vispy.html">
+    VisPy documentation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../getting_started/index.html">
+    Getting Started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../overview.html">
+    Overview
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Gallery
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api/modules.html">
+    API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../news.html">
+    News
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://github.com/vispy/vispy/blob/main/CODE_OF_CONDUCT.md">
+    Code of Conduct
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/vispy/vispy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://twitter.com/vispyproject" title="Twitter" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-twitter fa-lg" aria-hidden="true"></i><span class="visually-hidden">Twitter</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../vispy.html">
+    VisPy documentation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../getting_started/index.html">
+    Getting Started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../overview.html">
+    Overview
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Gallery
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api/modules.html">
+    API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../news.html">
+    News
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://github.com/vispy/vispy/blob/main/CODE_OF_CONDUCT.md">
+    Code of Conduct
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/vispy/vispy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://twitter.com/vispyproject" title="Twitter" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-twitter fa-lg" aria-hidden="true"></i><span class="visually-hidden">Twitter</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../gloo/index.html">Gloo</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../gloo/animate_images.html">Show an Image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gloo/animate_images_slice.html">Animate an Image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gloo/animate_shape.html">Animate a Shape</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gloo/colored_cube.html">Show a rotating colored cube</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gloo/colored_cube_instanced.html">Draw many colored cubes using instanced rendering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gloo/colored_quad.html">Show color quad Image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gloo/display_lines.html">Draw a bunch of lines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gloo/display_points.html">Draw 2D points</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gloo/display_shape.html">Draw a Quad</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gloo/geometry_shader.html">Use a Geometry Shader</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gloo/gpuimage.html">Animate a 2D function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gloo/hello_fbo.html">Use FrameBuffers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gloo/lighted_cube.html">Show a rotating cube with lighting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gloo/multi_texture.html">Use multiple textures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gloo/outlined_cube.html">Show a rotating cube with an outline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gloo/post_processing.html">Show post-processing using a FrameBuffer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gloo/rotate_cube.html">Draw 3D rotating Cube</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gloo/rotating_quad.html">Rotating Quad</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gloo/spatial_filters.html">Spatial Filtering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gloo/start.html">Simplest Possible Script</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gloo/start_shaders.html">Simplest Shader Program</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gloo/texture_precision.html">Example using texture internalformat for higher precision</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gloo/textured_cube.html">Show a rotating textured cube</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gloo/textured_quad.html">Show a textured quad</a></li>
+</ul>
+</details></li>
+
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Scene</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="axes_plot.html">Simple Line with Axis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="background_borders.html">Demonstration of borders and background colors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clipping_planes.html">Clipping planes with volume and markers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="colorbar_widget.html">Display a ColorBar</a></li>
+<li class="toctree-l2"><a class="reference internal" href="colored_line.html">Changing Line Colors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="complex_image.html">Complex image data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="console.html">Vispy Console</a></li>
+<li class="toctree-l2"><a class="reference internal" href="contour.html">Apply Contour Filter on an Image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="face_picking.html">Picking Faces from a Mesh</a></li>
+<li class="toctree-l2"><a class="reference internal" href="flipped_axis.html">Aspect Ratios</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">3D Gaussian Splatting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="graph.html">Visualize NetworkX Graph</a></li>
+<li class="toctree-l2"><a class="reference internal" href="image.html">Display an Image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="image_custom_kernel.html">Custom image sampling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="infinite_line.html">Draw an InfiniteLine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="instanced_markers.html">Markers with Instanced Rendering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="instanced_mesh.html">Instanced rendering of arbitrarily transformed meshes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="instanced_mesh_picking.html">Picking Instance of InstancedMeshes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="instanced_mesh_visual.html">Instanced Mesh Visual</a></li>
+<li class="toctree-l2"><a class="reference internal" href="instanced_quad_visual.html">Custom Visual for instanced rendering of a colored quad</a></li>
+<li class="toctree-l2"><a class="reference internal" href="isocurve.html">Display an Isocurve</a></li>
+<li class="toctree-l2"><a class="reference internal" href="isocurve_for_trisurface.html">Isocurve for Triangular Mesh</a></li>
+<li class="toctree-l2"><a class="reference internal" href="isocurve_for_trisurface_qt.html">Isocurve for Triangular Mesh with Qt Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="isocurve_updates.html">Update Image and Isocurve Visuals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="isosurface.html">Isosurface Visual</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lasso.html">Vispy Lasso</a></li>
+<li class="toctree-l2"><a class="reference internal" href="line.html">Draw a Line</a></li>
+<li class="toctree-l2"><a class="reference internal" href="line_update.html">Animated Line Visual</a></li>
+<li class="toctree-l2"><a class="reference internal" href="linear_region.html">Draw an LinearRegion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="magnify.html">Zoom in using MagnifyCamera</a></li>
+<li class="toctree-l2"><a class="reference internal" href="marker_picking.html">Picking Markers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="marker_spheres.html">Spheres and Sticks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mesh_normals.html">Display Mesh Normals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mesh_shading.html">Shading a Mesh</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mesh_texture.html">Texture Filter on Meshes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nested_viewbox.html">Nested Viewboxes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="one_cam_two_scenes.html">Share Camera Views</a></li>
+<li class="toctree-l2"><a class="reference internal" href="one_scene_four_cams.html">Single Scene in Multiple View boxes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="point_cloud.html">Create a Point Cloud</a></li>
+<li class="toctree-l2"><a class="reference internal" href="polygon.html">Shape Visuals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="save_animation.html">Create and Save Animation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sensitivity.html">Zoom Sensitivity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="shape_draw.html">Draw and Edit Shapes with Mouse</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sphere.html">Draw a Sphere</a></li>
+<li class="toctree-l2"><a class="reference internal" href="surface_plot.html">Draw a SurfacePlot</a></li>
+<li class="toctree-l2"><a class="reference internal" href="text.html">Text in a Scene and ViewBox</a></li>
+<li class="toctree-l2"><a class="reference internal" href="turntable_box.html">Display a Cube</a></li>
+<li class="toctree-l2"><a class="reference internal" href="viewbox.html">ViewBox with Clipping Methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="volume.html">Volume Rendering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="volume_plane.html">Rendering Planes through 3D Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="volume_rgb.html">RGB Volume Rendering</a></li>
+</ul>
+</details></li>
+
+
+<li class="toctree-l1 has-children"><a class="reference internal" href="../plotting/index.html">Plotting</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../plotting/colorbar.html">Plot different styles of ColorBar</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plotting/export.html">Plot a scaled Image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plotting/ipython_fig_playground.html">Boilerplate Interactive Plotting Session</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plotting/plot.html">Plot data with different styles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plotting/plot_colorbars.html">Line plot and colorbar</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plotting/scatter_histogram.html">Scatter plot and histograms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plotting/spectrogram.html">Spectrogram and Line Plot</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plotting/volume_plot.html">Multi-view Volume Plot</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Gallery</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Scene</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">3D Gaussian Splatting</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <div class="sphx-glr-download-link-note admonition note">
+<p class="admonition-title">Note</p>
+<p><a class="reference internal" href="#sphx-glr-download-gallery-scene-gaussian-splatting-py"><span class="std std-ref">Go to the end</span></a>
+to download the full example code.</p>
+</div>
+<section class="sphx-glr-example-title" id="d-gaussian-splatting">
+<span id="sphx-glr-gallery-scene-gaussian-splatting-py"></span><h1>3D Gaussian Splatting<a class="headerlink" href="#d-gaussian-splatting" title="Link to this heading">#</a></h1>
+<p>Render a 3D Gaussian Splatting scene with the
+<a class="reference internal" href="../../api/vispy.scene.visuals.html#vispy.scene.visuals.GaussianSplat" title="vispy.scene.visuals.GaussianSplat"><code class="xref py py-class docutils literal notranslate"><span class="pre">GaussianSplat</span></code></a> visual.</p>
+<p>This reads a <code class="docutils literal notranslate"><span class="pre">.ply</span></code> file in the layout emitted by the INRIA “3D Gaussian
+Splatting for Real-Time Radiance Field Rendering” code and compatible tools
+(x/y/z, f_dc_*, opacity, scale_*, rot_*), builds a 3D covariance per Gaussian
+from the log-space scales and rotation quaternions, and hands the resulting
+arrays to the <code class="docutils literal notranslate"><span class="pre">GaussianSplat</span></code> visual.</p>
+<p>Scenes trained with anti-aliasing need their opacity compensated for the
+visual’s screen-space dilation. The ply layout has no standard field for this,
+so it is read from the <code class="docutils literal notranslate"><span class="pre">postshot.anti_aliasing</span></code> header comment that Postshot
+writes (the sample scene has it); use <code class="docutils literal notranslate"><span class="pre">--antialias</span></code>/<code class="docutils literal notranslate"><span class="pre">--no-antialias</span></code> to
+override, or press <code class="docutils literal notranslate"><span class="pre">a</span></code> to toggle it while the scene is up.</p>
+<p>With no ply file provided this script fetches a sample file of a clusterfly
+from the vispy demo-data repository. This file was orignally created by Dany
+Bittel and retrieved from <a class="reference external" href="https://superspl.at/scene/285082b2">https://superspl.at/scene/285082b2</a> (licensed CC-BY).</p>
+<p>Requires the <code class="docutils literal notranslate"><span class="pre">plyfile</span></code> and <code class="docutils literal notranslate"><span class="pre">scipy</span></code> packages
+(<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">plyfile</span> <span class="pre">scipy</span></code>).</p>
+<p>Usage:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span class="n">python</span> <span class="n">gaussian_splatting</span><span class="o">.</span><span class="n">py</span><span class="w">
+</span><span class="n">python</span> <span class="n">gaussian_splatting</span><span class="o">.</span><span class="n">py</span> <span class="n">path</span><span class="o">/</span><span class="n">to</span><span class="o">/</span><span class="n">point_cloud</span><span class="o">.</span><span class="n">ply</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Downloading data from https://raw.githubusercontent.com/vispy/demo-data/main/gaussian_splatting/cluster/cluster_fly_S.ply (5.8 MB)
+
+[                                        ] 1.08333 | downloading
+[                                        ] 2.16666 / downloading
+[.                                       ] 3.24998 - downloading
+[.                                       ] 4.33331 \ downloading
+[..                                      ] 5.41664 | downloading
+[..                                      ] 6.49997 / downloading
+[...                                     ] 7.58330 - downloading
+[...                                     ] 8.66663 \ downloading
+[...                                     ] 9.74995 | downloading
+[....                                    ] 10.83328 / downloading
+[....                                    ] 11.91661 - downloading
+[.....                                   ] 12.99994 \ downloading
+[.....                                   ] 14.08327 | downloading
+[......                                  ] 15.16660 / downloading
+[......                                  ] 16.24992 - downloading
+[......                                  ] 17.33325 \ downloading
+[.......                                 ] 18.41658 | downloading
+[.......                                 ] 19.49991 / downloading
+[........                                ] 20.58324 - downloading
+[........                                ] 21.66657 \ downloading
+[.........                               ] 22.74989 | downloading
+[.........                               ] 23.83322 / downloading
+[.........                               ] 24.91655 - downloading
+[..........                              ] 25.99988 \ downloading
+[..........                              ] 27.08321 | downloading
+[...........                             ] 28.16654 / downloading
+[...........                             ] 29.24986 - downloading
+[............                            ] 30.33319 \ downloading
+[............                            ] 31.41652 | downloading
+[............                            ] 32.49985 / downloading
+[.............                           ] 33.58318 - downloading
+[.............                           ] 34.66651 \ downloading
+[..............                          ] 35.74983 | downloading
+[..............                          ] 36.83316 / downloading
+[...............                         ] 37.91649 - downloading
+[...............                         ] 38.99982 \ downloading
+[................                        ] 40.08315 | downloading
+[................                        ] 41.16648 / downloading
+[................                        ] 42.24980 - downloading
+[.................                       ] 43.33313 \ downloading
+[.................                       ] 44.41646 | downloading
+[..................                      ] 45.49979 / downloading
+[..................                      ] 46.58312 - downloading
+[...................                     ] 47.66645 \ downloading
+[...................                     ] 48.74977 | downloading
+[...................                     ] 49.83310 / downloading
+[....................                    ] 50.91643 - downloading
+[....................                    ] 51.99976 \ downloading
+[.....................                   ] 53.08309 | downloading
+[.....................                   ] 54.16642 / downloading
+[......................                  ] 55.24974 - downloading
+[......................                  ] 56.33307 \ downloading
+[......................                  ] 57.41640 | downloading
+[.......................                 ] 58.49973 / downloading
+[.......................                 ] 59.58306 - downloading
+[........................                ] 60.66639 \ downloading
+[........................                ] 61.74971 | downloading
+[.........................               ] 62.83304 / downloading
+[.........................               ] 63.91637 - downloading
+[.........................               ] 64.99970 \ downloading
+[..........................              ] 66.08303 | downloading
+[..........................              ] 67.16635 / downloading
+[...........................             ] 68.24968 - downloading
+[...........................             ] 69.33301 \ downloading
+[............................            ] 70.41634 | downloading
+[............................            ] 71.49967 / downloading
+[.............................           ] 72.58300 - downloading
+[.............................           ] 73.66632 \ downloading
+[.............................           ] 74.74965 | downloading
+[..............................          ] 75.83298 / downloading
+[..............................          ] 76.91631 - downloading
+[...............................         ] 77.99964 \ downloading
+[...............................         ] 79.08297 | downloading
+[................................        ] 80.16629 / downloading
+[................................        ] 81.24962 - downloading
+[................................        ] 82.33295 \ downloading
+[.................................       ] 83.41628 | downloading
+[.................................       ] 84.49961 / downloading
+[..................................      ] 85.58294 - downloading
+[..................................      ] 86.66626 \ downloading
+[...................................     ] 87.74959 | downloading
+[...................................     ] 88.83292 / downloading
+[...................................     ] 89.91625 - downloading
+[....................................    ] 90.99958 \ downloading
+[....................................    ] 92.08291 | downloading
+[.....................................   ] 93.16623 / downloading
+[.....................................   ] 94.24956 - downloading
+[......................................  ] 95.33289 \ downloading
+[......................................  ] 96.41622 | downloading
+[......................................  ] 97.49955 / downloading
+[....................................... ] 98.58288 - downloading
+[....................................... ] 99.66620 \ downloading
+[........................................] 100.00000 | downloading
+File saved as /home/runner/.vispy/data/gaussian_splatting/cluster/cluster_fly_S.ply.
+loaded 25,627 gaussians (anti-aliasing on, press a to toggle)
+</pre></div>
+</div>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">argparse</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span><span class="w">
+</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
+</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">vispy</span><span class="w"> </span><span class="kn">import</span> <span class="n">app</span><span class="p">,</span> <span class="n">scene</span><span class="p">,</span> <a class="sphx-glr-backref-module-vispy sphx-glr-backref-type-py-function reference internal" href="../../api/vispy.html#vispy.use" title="vispy.use"><span class="n">use</span></a><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">vispy</span><span class="nn">.</span><span class="nn">io</span><span class="w"> </span><span class="kn">import</span> <a class="sphx-glr-backref-module-vispy-io sphx-glr-backref-type-py-function reference internal" href="../../api/vispy.io.html#vispy.io.load_data_file" title="vispy.io.load_data_file"><span class="n">load_data_file</span></a><span class="w">
+</span><span class="w">
+</span><span class="c1"># Full gl+ context is required for instanced rendering.</span><span class="w">
+</span><a class="sphx-glr-backref-module-vispy sphx-glr-backref-type-py-function reference internal" href="../../api/vispy.html#vispy.use" title="vispy.use"><span class="n">use</span></a><span class="p">(</span><span class="n">gl</span><span class="o">=</span><span class="s1">'</span><span class="s1">gl+</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">DEFAULT_PLY</span></a> <span class="o">=</span> <span class="s1">'</span><span class="s1">gaussian_splatting/cluster/cluster_fly_S.ply</span><span class="s1">'</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">load_splats</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Read a 3DGS ply and return per-Gaussian arrays compatible with
+    the GaussianSplat visual.
+
+    Returns ``(positions, covariances, colors, antialias)``. The first three
+    are float32 arrays with shapes (N, 3), (N, 3, 3) and (N, 4), where
+    ``colors`` is RGBA (alpha is opacity). ``antialias`` says whether the
+    header marks the scene as trained with anti-aliasing.
+    &quot;&quot;&quot;</span><span class="w">
+</span>    <span class="kn">from</span><span class="w"> </span><span class="nn">plyfile</span><span class="w"> </span><span class="kn">import</span> <span class="n">PlyData</span><span class="w">
+</span>    <span class="kn">from</span><span class="w"> </span><span class="nn">scipy</span><span class="nn">.</span><span class="nn">spatial</span><span class="nn">.</span><span class="nn">transform</span><span class="w"> </span><span class="kn">import</span> <span class="n">Rotation</span><span class="w">
+</span><span class="w">
+</span>    <span class="n">ply</span> <span class="o">=</span> <span class="n">PlyData</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="w">
+</span>    <span class="n">v</span> <span class="o">=</span> <span class="n">ply</span><span class="o">.</span><span class="n">elements</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">data</span><span class="w">
+</span>    <span class="c1"># plyfile files a comment under the element it follows, and Postshot</span><span class="w">
+</span>    <span class="c1"># writes this one after the vertex element line</span><span class="w">
+</span>    <span class="n">comments</span> <span class="o">=</span> <span class="n">ply</span><span class="o">.</span><span class="n">comments</span> <span class="o">+</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">el</span> <span class="ow">in</span> <span class="n">ply</span><span class="o">.</span><span class="n">elements</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">el</span><span class="o">.</span><span class="n">comments</span><span class="p">]</span><span class="w">
+</span>    <span class="n">antialias</span> <span class="o">=</span> <span class="s1">'</span><span class="s1">postshot.anti_aliasing=1</span><span class="s1">'</span> <span class="ow">in</span> <span class="n">comments</span><span class="w">
+</span><span class="w">
+</span>    <span class="n">xyz</span> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.stack.html#numpy.stack" title="numpy.stack"><span class="n">np</span><span class="o">.</span><span class="n">stack</span></a><span class="p">(</span><span class="p">[</span><span class="n">v</span><span class="p">[</span><span class="s1">'</span><span class="s1">x</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span> <span class="n">v</span><span class="p">[</span><span class="s1">'</span><span class="s1">y</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span> <span class="n">v</span><span class="p">[</span><span class="s1">'</span><span class="s1">z</span><span class="s1">'</span><span class="p">]</span><span class="p">]</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.float64" title="numpy.float64"><span class="n">np</span><span class="o">.</span><span class="n">float64</span></a><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="c1"># scale_* are log-space std-devs</span><span class="w">
+</span>    <span class="n">scales</span> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ufunc.html#numpy.ufunc" title="numpy.ufunc"><span class="n">np</span><span class="o">.</span><span class="n">exp</span></a><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.stack.html#numpy.stack" title="numpy.stack"><span class="n">np</span><span class="o">.</span><span class="n">stack</span></a><span class="p">(</span><span class="p">[</span><span class="n">v</span><span class="p">[</span><span class="sa">f</span><span class="s1">'</span><span class="s1">scale_</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s1">'</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="p">]</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>    <span class="n">scales</span> <span class="o">=</span> <span class="n">scales</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.float64" title="numpy.float64"><span class="n">np</span><span class="o">.</span><span class="n">float64</span></a><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="c1"># rot_* is a (w, x, y, z) quaternion</span><span class="w">
+</span>    <span class="n">quats</span> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.stack.html#numpy.stack" title="numpy.stack"><span class="n">np</span><span class="o">.</span><span class="n">stack</span></a><span class="p">(</span><span class="p">[</span><span class="n">v</span><span class="p">[</span><span class="sa">f</span><span class="s1">'</span><span class="s1">rot_</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s1">'</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="p">]</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="w">
+</span>    <span class="c1"># scipy uses scalar-last (x, y, z, w) order and normalizes internally</span><span class="w">
+</span>    <span class="n">R</span> <span class="o">=</span> <a class="sphx-glr-backref-module-scipy-spatial-transform-Rotation sphx-glr-backref-type-py-method reference external" href="https://scipy.github.io/devdocs/reference/generated/scipy.spatial.transform.Rotation.from_quat.html#scipy.spatial.transform.Rotation.from_quat" title="scipy.spatial.transform.Rotation.from_quat"><span class="n">Rotation</span><span class="o">.</span><span class="n">from_quat</span></a><span class="p">(</span><span class="n">quats</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="p">]</span><span class="p">)</span><span class="o">.</span><span class="n">as_matrix</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="c1"># Sigma = R S S^T R^T</span><span class="w">
+</span>    <span class="c1"># M = R &#64; diag(scales), so</span><span class="w">
+</span>    <span class="c1"># Sigma = M &#64; M^T</span><span class="w">
+</span>    <span class="n">M</span> <span class="o">=</span> <span class="n">R</span> <span class="o">*</span> <span class="n">scales</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="p">:</span><span class="p">]</span><span class="w">
+</span>    <span class="c1"># for each splat (row), do M &#64; M.T</span><span class="w">
+</span>    <span class="n">sigma</span> <span class="o">=</span> <span class="n">M</span> <span class="o">&#64;</span> <span class="n">M</span><span class="o">.</span><span class="n">swapaxes</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="c1"># use only the DC term (f_dc_*) of the spherical harmonic colors</span><span class="w">
+</span>    <span class="c1"># view-dependent color from the higher-order f_rest_* coefficients is</span><span class="w">
+</span>    <span class="c1"># not supported by the GaussianSplat visual at this time</span><span class="w">
+</span>    <span class="n">SH_C0</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ufunc.html#numpy.ufunc" title="numpy.ufunc"><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">np</span><span class="o">.</span><span class="n">pi</span></a><span class="p">)</span><span class="p">)</span>  <span class="c1"># degree-0 spherical harmonics constant</span><span class="w">
+</span>    <span class="n">rgb</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">+</span> <span class="n">SH_C0</span> <span class="o">*</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.stack.html#numpy.stack" title="numpy.stack"><span class="n">np</span><span class="o">.</span><span class="n">stack</span></a><span class="p">(</span><span class="w">
+</span>        <span class="p">[</span><span class="n">v</span><span class="p">[</span><span class="s1">'</span><span class="s1">f_dc_0</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span> <span class="n">v</span><span class="p">[</span><span class="s1">'</span><span class="s1">f_dc_1</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span> <span class="n">v</span><span class="p">[</span><span class="s1">'</span><span class="s1">f_dc_2</span><span class="s1">'</span><span class="p">]</span><span class="p">]</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="o">-</span><span class="mi">1</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span>    <span class="n">rgb</span> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.clip.html#numpy.clip" title="numpy.clip"><span class="n">np</span><span class="o">.</span><span class="n">clip</span></a><span class="p">(</span><span class="n">rgb</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span><span class="w">
+</span>    <span class="n">alpha</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">+</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ufunc.html#numpy.ufunc" title="numpy.ufunc"><span class="n">np</span><span class="o">.</span><span class="n">exp</span></a><span class="p">(</span><span class="o">-</span><span class="n">v</span><span class="p">[</span><span class="s1">'</span><span class="s1">opacity</span><span class="s1">'</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.float64" title="numpy.float64"><span class="n">np</span><span class="o">.</span><span class="n">float64</span></a><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>    <span class="n">rgba</span> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.concatenate.html#numpy.concatenate" title="numpy.concatenate"><span class="n">np</span><span class="o">.</span><span class="n">concatenate</span></a><span class="p">(</span><span class="p">[</span><span class="n">rgb</span><span class="p">,</span> <span class="n">alpha</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span><span class="p">]</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="n">f32</span> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.float32" title="numpy.float32"><span class="n">np</span><span class="o">.</span><span class="n">float32</span></a><span class="w">
+</span>    <span class="k">return</span> <span class="p">(</span><span class="w">
+</span>        <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ascontiguousarray.html#numpy.ascontiguousarray" title="numpy.ascontiguousarray"><span class="n">np</span><span class="o">.</span><span class="n">ascontiguousarray</span></a><span class="p">(</span><span class="n">xyz</span><span class="p">,</span> <span class="n">f32</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>        <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ascontiguousarray.html#numpy.ascontiguousarray" title="numpy.ascontiguousarray"><span class="n">np</span><span class="o">.</span><span class="n">ascontiguousarray</span></a><span class="p">(</span><span class="n">sigma</span><span class="p">,</span> <span class="n">f32</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>        <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ascontiguousarray.html#numpy.ascontiguousarray" title="numpy.ascontiguousarray"><span class="n">np</span><span class="o">.</span><span class="n">ascontiguousarray</span></a><span class="p">(</span><span class="n">rgba</span><span class="p">,</span> <span class="n">f32</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>        <span class="n">antialias</span><span class="p">,</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">parser</span> <span class="o">=</span> <a class="sphx-glr-backref-module-argparse sphx-glr-backref-type-py-class reference external" href="https://docs.python.org/3/library/argparse.html#argparse.ArgumentParser" title="argparse.ArgumentParser"><span class="n">argparse</span><span class="o">.</span><span class="n">ArgumentParser</span></a><span class="p">(</span><span class="w">
+</span>        <span class="n">description</span><span class="o">=</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="vm">__doc__</span></a><span class="p">,</span><span class="w">
+</span>        <span class="n">formatter_class</span><span class="o">=</span><a class="sphx-glr-backref-module-argparse sphx-glr-backref-type-py-class reference external" href="https://docs.python.org/3/library/argparse.html#argparse.RawDescriptionHelpFormatter" title="argparse.RawDescriptionHelpFormatter"><span class="n">argparse</span><span class="o">.</span><span class="n">RawDescriptionHelpFormatter</span></a><span class="p">)</span><span class="w">
+</span>    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s1">'</span><span class="s1">ply</span><span class="s1">'</span><span class="p">,</span> <span class="n">nargs</span><span class="o">=</span><span class="s1">'</span><span class="s1">?</span><span class="s1">'</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="w">
+</span>                        <span class="n">help</span><span class="o">=</span><span class="s1">'</span><span class="s1">path to a 3DGS point_cloud.ply </span><span class="s1">'</span><span class="w">
+</span>                             <span class="s1">'</span><span class="s1">(default fetches a sample)</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span>    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s1">'</span><span class="s1">--up</span><span class="s1">'</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="s1">'</span><span class="s1">+z</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>                        <span class="n">choices</span><span class="o">=</span><span class="p">[</span><span class="s1">'</span><span class="s1">+x</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">-x</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">+y</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">-y</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">+z</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">-z</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>                        <span class="n">help</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">scene up-axis. If the scene is upside down use </span><span class="s2">&quot;</span><span class="w">
+</span>                             <span class="s2">&quot;</span><span class="s2">--up=-z; note negative axes need the </span><span class="s2">'</span><span class="s2">=</span><span class="s2">'</span><span class="s2"> form. </span><span class="s2">&quot;</span><span class="w">
+</span>                             <span class="s2">&quot;</span><span class="s2">Then try +y/-y (default +z)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s1">'</span><span class="s1">--antialias</span><span class="s1">'</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="w">
+</span>                        <span class="n">action</span><span class="o">=</span><a class="sphx-glr-backref-module-argparse sphx-glr-backref-type-py-class reference external" href="https://docs.python.org/3/library/argparse.html#argparse.BooleanOptionalAction" title="argparse.BooleanOptionalAction"><span class="n">argparse</span><span class="o">.</span><span class="n">BooleanOptionalAction</span></a><span class="p">,</span><span class="w">
+</span>                        <span class="n">help</span><span class="o">=</span><span class="s1">'</span><span class="s1">compensate opacity for scenes trained with </span><span class="s1">'</span><span class="w">
+</span>                             <span class="s1">'</span><span class="s1">anti-aliasing (default: read from the ply </span><span class="s1">'</span><span class="w">
+</span>                             <span class="s1">'</span><span class="s1">header)</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span>    <span class="n">args</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">parse_args</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">ply</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span><span class="w">
+</span>        <span class="n">path</span> <span class="o">=</span> <span class="n">args</span><span class="o">.</span><span class="n">ply</span><span class="w">
+</span>        <span class="n">up</span> <span class="o">=</span> <span class="n">args</span><span class="o">.</span><span class="n">up</span><span class="w">
+</span>    <span class="k">else</span><span class="p">:</span><span class="w">
+</span>        <span class="n">path</span> <span class="o">=</span> <a class="sphx-glr-backref-module-vispy-io sphx-glr-backref-type-py-function reference internal" href="../../api/vispy.io.html#vispy.io.load_data_file" title="vispy.io.load_data_file"><span class="n">load_data_file</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">DEFAULT_PLY</span></a><span class="p">)</span><span class="w">
+</span>        <span class="n">up</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="s2">-y</span><span class="s2">&quot;</span><span class="w">
+</span><span class="w">
+</span>    <span class="n">positions</span><span class="p">,</span> <span class="n">covariances</span><span class="p">,</span> <span class="n">colors</span><span class="p">,</span> <span class="n">antialias</span> <span class="o">=</span> <span class="n">load_splats</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="w">
+</span>    <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">antialias</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span><span class="w">
+</span>        <span class="n">antialias</span> <span class="o">=</span> <span class="n">args</span><span class="o">.</span><span class="n">antialias</span><span class="w">
+</span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="s1">loaded </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">positions</span><span class="p">)</span><span class="si">:</span><span class="s1">,</span><span class="si">}</span><span class="s1"> gaussians </span><span class="s1">'</span><span class="w">
+</span>          <span class="sa">f</span><span class="s1">'</span><span class="s1">(anti-aliasing </span><span class="si">{</span><span class="s2">&quot;</span><span class="s2">on</span><span class="s2">&quot;</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">antialias</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s2">&quot;</span><span class="s2">off</span><span class="s2">&quot;</span><span class="si">}</span><span class="s1">, press a to toggle)</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="n">canvas</span> <span class="o">=</span> <a class="sphx-glr-backref-module-vispy-scene sphx-glr-backref-type-py-class reference internal" href="../../api/vispy.scene.canvas.html#vispy.scene.canvas.SceneCanvas" title="vispy.scene.SceneCanvas"><span class="n">scene</span><span class="o">.</span><span class="n">SceneCanvas</span></a><span class="p">(</span><span class="n">keys</span><span class="o">=</span><span class="s1">'</span><span class="s1">interactive</span><span class="s1">'</span><span class="p">,</span> <span class="n">show</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">bgcolor</span><span class="o">=</span><span class="s1">'</span><span class="s1">black</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span>    <span class="n">view</span> <span class="o">=</span> <span class="n">canvas</span><span class="o">.</span><span class="n">central_widget</span><span class="o">.</span><span class="n">add_view</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span>    <span class="n">view</span><span class="o">.</span><span class="n">camera</span> <span class="o">=</span> <a class="sphx-glr-backref-module-vispy-scene sphx-glr-backref-type-py-class reference internal" href="../../api/vispy.scene.cameras.turntable.html#vispy.scene.cameras.turntable.TurntableCamera" title="vispy.scene.TurntableCamera"><span class="n">scene</span><span class="o">.</span><span class="n">cameras</span><span class="o">.</span><span class="n">TurntableCamera</span></a><span class="p">(</span><span class="n">fov</span><span class="o">=</span><span class="mf">45.0</span><span class="p">,</span> <span class="n">up</span><span class="o">=</span><span class="n">up</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="n">splats</span> <span class="o">=</span> <a class="sphx-glr-backref-module-vispy-scene sphx-glr-backref-type-py-class reference internal" href="../../api/vispy.scene.visuals.html#vispy.scene.visuals.GaussianSplat" title="vispy.scene.GaussianSplat"><span class="n">scene</span><span class="o">.</span><span class="n">visuals</span><span class="o">.</span><span class="n">GaussianSplat</span></a><span class="p">(</span><span class="n">positions</span><span class="p">,</span> <span class="n">covariances</span><span class="p">,</span> <span class="n">colors</span><span class="p">,</span><span class="w">
+</span>                                         <span class="n">antialias</span><span class="o">=</span><span class="n">antialias</span><span class="p">,</span><span class="w">
+</span>                                         <span class="n">parent</span><span class="o">=</span><span class="n">view</span><span class="o">.</span><span class="n">scene</span><span class="p">)</span><span class="w">
+</span>    <span class="n">view</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">set_range</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="nd">&#64;canvas</span><span class="o">.</span><span class="n">events</span><span class="o">.</span><span class="n">key_press</span><span class="o">.</span><span class="n">connect</span><span class="w">
+</span>    <span class="k">def</span><span class="w"> </span><span class="nf">on_key_press</span><span class="p">(</span><span class="n">event</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>        <span class="k">if</span> <span class="n">event</span><span class="o">.</span><span class="n">text</span> <span class="o">==</span> <span class="s1">'</span><span class="s1">a</span><span class="s1">'</span><span class="p">:</span><span class="w">
+</span>            <span class="n">splats</span><span class="o">.</span><span class="n">antialias</span> <span class="o">=</span> <span class="ow">not</span> <span class="n">splats</span><span class="o">.</span><span class="n">antialias</span><span class="w">
+</span>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="s1">anti-aliasing </span><span class="si">{</span><span class="s2">&quot;</span><span class="s2">on</span><span class="s2">&quot;</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">splats</span><span class="o">.</span><span class="n">antialias</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s2">&quot;</span><span class="s2">off</span><span class="s2">&quot;</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="n">canvas</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span>    <span class="k">if</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">sys</span><span class="o">.</span><span class="n">flags</span><span class="o">.</span><span class="n">interactive</span></a> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span><span class="w">
+</span>        <span class="n">app</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">if</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="vm">__name__</span></a> <span class="o">==</span> <span class="s1">'</span><span class="s1">__main__</span><span class="s1">'</span><span class="p">:</span><span class="w">
+</span>    <span class="n">main</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.635 seconds)</p>
+<div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-gallery-scene-gaussian-splatting-py">
+<div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/e089129341e82f0f50eff6b5f6de39b5/gaussian_splatting.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">gaussian_splatting.ipynb</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-python docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/08c955f2f5ce79dad6f737e9524cda8e/gaussian_splatting.py"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Python</span> <span class="pre">source</span> <span class="pre">code:</span> <span class="pre">gaussian_splatting.py</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-zip docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/b91c84a67eef622e9194b1a7dd5dd60e/gaussian_splatting.zip"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">zipped:</span> <span class="pre">gaussian_splatting.zip</span></code></a></p>
+</div>
+</div>
+<p class="sphx-glr-signature"><a class="reference external" href="https://sphinx-gallery.github.io">Gallery generated by Sphinx-Gallery</a></p>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="flipped_axis.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Aspect Ratios</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="graph.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Visualize NetworkX Graph</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="
+    
+    https://github.com/vispy/vispy/edit/main/doc/gallery/scene/gaussian_splatting.rst">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit
+        
+      
+    </a>
+  </div>
+</div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../../_sources/gallery/scene/gaussian_splatting.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2013-2026, VisPy developers.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
