@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=fc205545"></script>
+    <script src="../_static/documentation_options.js?v=00514fe2"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -630,6 +630,7 @@
 <li class="toctree-l4"><a class="reference internal" href="vispy.util.tests.test_logging.html">vispy.util.tests.test_logging module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="vispy.util.tests.test_quaternion.html">vispy.util.tests.test_quaternion module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="vispy.util.tests.test_run.html">vispy.util.tests.test_run module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="vispy.util.tests.test_svg_color.html">vispy.util.tests.test_svg_color module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="vispy.util.tests.test_transforms.html">vispy.util.tests.test_transforms module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="vispy.util.tests.test_vispy.html">vispy.util.tests.test_vispy module</a></li>
 </ul>
@@ -725,6 +726,7 @@
 <li class="toctree-l4"><a class="reference internal" href="vispy.visuals.tests.test_colormap.html">vispy.visuals.tests.test_colormap module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="vispy.visuals.tests.test_ellipse.html">vispy.visuals.tests.test_ellipse module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="vispy.visuals.tests.test_gridlines.html">vispy.visuals.tests.test_gridlines module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="vispy.visuals.tests.test_gridmesh.html">vispy.visuals.tests.test_gridmesh module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="vispy.visuals.tests.test_histogram.html">vispy.visuals.tests.test_histogram module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="vispy.visuals.tests.test_image.html">vispy.visuals.tests.test_image module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="vispy.visuals.tests.test_image_complex.html">vispy.visuals.tests.test_image_complex module</a></li>
@@ -877,6 +879,16 @@
 <dt class="sig sig-object py" id="vispy.util.svg.color.Color">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">vispy.util.svg.color.</span></span><span class="sig-name descname"><span class="pre">Color</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">content</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#vispy.util.svg.color.Color" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>An SVG color.</p>
+<p>Accepts the hexadecimal notations <code class="docutils literal notranslate"><span class="pre">#rgb</span></code>, <code class="docutils literal notranslate"><span class="pre">#rgba</span></code>, <code class="docutils literal notranslate"><span class="pre">#rrggbb</span></code> and
+<code class="docutils literal notranslate"><span class="pre">#rrggbbaa</span></code>, the functional notations <code class="docutils literal notranslate"><span class="pre">rgb(r,</span> <span class="pre">g,</span> <span class="pre">b)</span></code> and
+<code class="docutils literal notranslate"><span class="pre">rgba(r,</span> <span class="pre">g,</span> <span class="pre">b,</span> <span class="pre">a)</span></code> (channels as integers or percentages), and the SVG
+color keywords. Anything else is read as opaque black.</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="vispy.util.svg.color.Color.alpha">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">alpha</span></span><a class="headerlink" href="#vispy.util.svg.color.Color.alpha" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
 <dl class="py property">
 <dt class="sig sig-object py" id="vispy.util.svg.color.Color.rgb">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">rgb</span></span><a class="headerlink" href="#vispy.util.svg.color.Color.rgb" title="Link to this definition">#</a></dt>
@@ -939,6 +951,7 @@
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#vispy.util.svg.color.Color"><code class="docutils literal notranslate"><span class="pre">Color</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#vispy.util.svg.color.Color.alpha"><code class="docutils literal notranslate"><span class="pre">Color.alpha</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#vispy.util.svg.color.Color.rgb"><code class="docutils literal notranslate"><span class="pre">Color.rgb</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#vispy.util.svg.color.Color.rgba"><code class="docutils literal notranslate"><span class="pre">Color.rgba</span></code></a></li>
 </ul>
